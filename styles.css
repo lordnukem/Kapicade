@@ -1,0 +1,85 @@
+:root {
+  --bg: #140a22;
+  --bg2: #24103a;
+  --panel: #1d1030;
+  --line: #3a2458;
+  --text: #f1eaff;
+  --muted: #b9a9d6;
+  --gold: #ffd650;
+  --pink: #ff4c9a;
+  --radius: 18px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #24103a; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #3b1660 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-color: var(--bg2);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--gold); }
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---- Hero ------------------------------------------------------------------------------------ */
+.hero { text-align: center; padding: 56px 16px 28px; }
+.kicker {
+  margin: 0 0 6px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--pink);
+  font-weight: 800;
+}
+.logo {
+  margin: 0; font-weight: 900; letter-spacing: .02em; line-height: 1;
+  font-size: clamp(56px, 13vw, 120px); color: var(--gold);
+  text-shadow: 4px 5px 0 var(--pink), 0 0 36px rgba(255, 76, 154, .35);
+}
+.lede { margin: 18px auto 0; max-width: 34ch; color: var(--muted); font-size: clamp(16px, 2.4vw, 20px); }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.jump a {
+  color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04);
+}
+.jump a:hover, .jump a:focus-visible { border-color: var(--gold); color: var(--gold); }
+
+/* ---- Game cards -------------------------------------------------------------------------------- */
+.games { max-width: 1120px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 28px; }
+.game {
+  display: grid; grid-template-columns: 1fr; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; scroll-margin-top: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+.art { display: block; position: relative; overflow: hidden; background: var(--panel); }
+.art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+.art:hover img, .art:focus-visible img { transform: scale(1.03); }
+.art:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.info { padding: 22px 20px 24px; border-top: 4px solid var(--accent); }
+.genre { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.info h2 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 34px); line-height: 1.1; }
+.info p { margin: 0 0 14px; color: #ddd2f2; }
+.facts { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.facts li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.play {
+  display: inline-block; background: var(--accent); color: var(--ink); text-decoration: none;
+  font-weight: 900; padding: 12px 22px; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.45);
+}
+.play:hover, .play:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+.play:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.alt { color: var(--text); font-weight: 700; text-decoration: none; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); }
+.alt:hover, .alt:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+@media (min-width: 860px) {
+  .game { grid-template-columns: 1.35fr 1fr; }
+  .game:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+  .game:nth-child(even) .art { order: 2; }
+  .art { display: flex; align-items: center; }   /* the whole promo, never cropped */
+  .info { border-top: 0; border-left: 4px solid var(--accent); padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+  .game:nth-child(even) .info { border-left: 0; border-right: 4px solid var(--accent); }
+}
+
+/* ---- Footer ------------------------------------------------------------------------------------ */
+.foot { text-align: center; color: var(--muted); font-size: 14px; padding: 10px 16px 48px; max-width: 70ch; margin: 0 auto; }
